@@ -7,7 +7,7 @@ import java.util.Optional;
 /**
  * Interfaz unica de servicio de repositorio para operaciones CRUD basicas con inversion de dependencia.
  *
- * <p>Los orquestadores de casos de uso ({@code servicios.casosuso.*}) dependen exclusivamente
+ * <p>Los orquestadores de casos de uso ({@code app.casosuso.*}) dependen exclusivamente
  * de esta abstraccion. Las implementaciones concretas basadas en archivos UTF-8 residen en
  * la capa {@code infraestructura.*}.</p>
  *

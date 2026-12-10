@@ -1,8 +1,11 @@
-package ahorcado.frontend;
+package views;
 
-import dtos.EstadoJuego;
-import dtos.ServicioJuego;
-import dtos.VistaPartida;
+import services.Consola;
+import resources.DibujoAhorcado;
+import resources.MensajesPartida;
+import app.dtos.EstadoJuego;
+import app.dtos.ServicioJuego;
+import app.dtos.VistaPartida;
 import java.util.Objects;
 import java.util.StringJoiner;
 

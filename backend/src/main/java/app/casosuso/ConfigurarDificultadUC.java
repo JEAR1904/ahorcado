@@ -1,7 +1,7 @@
-package servicios.casosuso;
+package app.casosuso;
 
 import dominio.ConfiguracionJuego;
-import dtos.Dificultad;
+import app.dtos.Dificultad;
 
 /**
  * Orquestador del caso de uso US-06: consulta y actualizacion del nivel de dificultad.

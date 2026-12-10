@@ -1,7 +1,8 @@
-package ahorcado.frontend;
+package views;
 
-import dtos.Dificultad;
-import dtos.ServicioJuego;
+import services.Consola;
+import app.dtos.Dificultad;
+import app.dtos.ServicioJuego;
 import java.util.Objects;
 import java.util.Optional;
 

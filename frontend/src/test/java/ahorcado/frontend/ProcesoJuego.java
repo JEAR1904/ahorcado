@@ -1,5 +1,7 @@
 package ahorcado.frontend;
 
+import ahorcado.frontend.app.bootstrap.App;
+
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
@@ -9,7 +11,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 
 /**
- * Ejecuta el juego completo ({@code ahorcado.frontend.App}) en un proceso Java separado,
+ * Ejecuta el juego completo ({@code ahorcado.frontend.app.bootstrap.App}) en un proceso Java separado,
  * igual que en produccion: frontend + backend real descubierto por SPI, con la variable
  * de entorno {@code AHORCADO_DATA_DIR} apuntando a una carpeta de datos de prueba.
  */

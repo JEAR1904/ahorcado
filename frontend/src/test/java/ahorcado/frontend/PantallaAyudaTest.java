@@ -3,13 +3,15 @@ package ahorcado.frontend;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import dtos.Dificultad;
+import app.dtos.Dificultad;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import resources.MenuPrincipal;
+import views.PantallaAyuda;
 
 /**
  * Pruebas de la pantalla de Ayuda (US-10, tarea #41).

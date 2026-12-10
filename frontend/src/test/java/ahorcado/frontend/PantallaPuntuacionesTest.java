@@ -4,8 +4,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import dtos.Dificultad;
-import dtos.Puntuacion;
+import app.dtos.Dificultad;
+import app.dtos.Puntuacion;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
@@ -13,6 +13,9 @@ import java.nio.charset.StandardCharsets;
 import java.util.List;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import resources.MenuPrincipal;
+import views.PantallaPartida;
+import views.PantallaPuntuaciones;
 
 /**
  * Pruebas de la tabla Top 10 y del guardado al terminar (US-09, tarea #37).

@@ -1,20 +1,20 @@
 # DESICIONS.md — Registro de Decisiones Arquitectónicas y de Contratos (ADR)
 
-> **Principio Rector:** Todas las decisiones de diseño, contratos públicos (`dtos.*`), persistencia y manejo de excepciones de este proyecto se toman estrictamente con base en **[`docs/ers.md`](docs/ers.md) como fuente suprema de verdad**. Ante cualquier discrepancia entre borradores previos o código heredado, prevalece lo especificado en [`docs/ers.md`](docs/ers.md).
+> **Principio Rector:** Todas las decisiones de diseño, contratos públicos (`app.dtos.*`), persistencia y manejo de excepciones de este proyecto se toman estrictamente con base en **[`docs/ers.md`](docs/ers.md) como fuente suprema de verdad**. Ante cualquier discrepancia entre borradores previos o código heredado, prevalece lo especificado en [`docs/ers.md`](docs/ers.md).
 
 ---
 
-## ADR-01: Alineación Estricta de Contratos `dtos.*` con `docs/ers.md`
+## ADR-01: Alineación Estricta de Contratos `dtos.*` (actualmente `app.dtos.*`) con `docs/ers.md`
 
 * **Fecha:** 2026-12-09
-* **Estado:** Aprobada
+* **Estado:** Aprobada (paquete migrado a `app.dtos.*` en `ADR-08`)
 * **Contexto:** Los contratos iniciales introducidos en el PR `#47` presentaban diferencias respecto a `docs/ers.md` y `docs/test.md` (nombres de constantes en `EstadoJuego`, campos de `Puntuacion`, ausencia de `letrasFalladas`/`aciertos`/`puntaje` en `VistaPartida` y nombre del método `top10()`). Dado que el módulo `frontend` aún no importaba `dtos.*`, se congelan las firmas definitivas antes de implementar los casos de uso.
 * **Decisiones:**
-  1. **`dtos.EstadoJuego`:** Se renombran `VICTORIA`/`DERROTA` a **`GANADA`** y **`PERDIDA`**, conservando `EN_CURSO`, en correspondencia exacta con `US-04`, `CP-10` y `CP-11` de `docs/ers.md`.
-  2. **`dtos.Dificultad`:** Se conservan `FACIL("Fácil", 10)`, `MEDIA("Media", 7)` y `DIFICIL("Difícil", 5)`, añadiendo el multiplicador de puntaje (`1.0`, `1.5`, `2.0`) y `getMultiplicador()` conforme a `docs/ers.md` §3.1 y §3.3.
-  3. **`dtos.ResultadoIntento`:** Se mantiene `ACIERTO`, `FALLO`, `REPETIDA`, `INVALIDA` y `PARTIDA_TERMINADA` para cubrir `US-03` y los intentos posteriores al fin de partida (`docs/test.md` `CP-11`).
-  4. **`dtos.VistaPartida`:** Se define como `record` inmutable con copias defensivas (`List.copyOf`) e incorpora `int aciertos` (número de posiciones reveladas en la palabra secreta, iniciando en `0`), `List<Character> letrasFalladas` (descartes separados de `letrasUsadas`) e `int puntaje` (`0` mientras esté `EN_CURSO` o `PERDIDA`; puntaje calculado al alcanzar `GANADA`). El constructor compacto garantiza además que `palabraSecreta` sea siempre `""` mientras `estado == EstadoJuego.EN_CURSO`.
-  5. **`dtos.Puntuacion`:** Se define como `record` inmutable con el esquema exacto del archivo CSV definido en `docs/ers.md` §3.3 (`nombre,palabra,dificultad,intentosRestantes,puntos`):
+  1. **`EstadoJuego`:** Se renombran `VICTORIA`/`DERROTA` a **`GANADA`** y **`PERDIDA`**, conservando `EN_CURSO`, en correspondencia exacta con `US-04`, `CP-10` y `CP-11` de `docs/ers.md`.
+  2. **`Dificultad`:** Se conservan `FACIL("Fácil", 10)`, `MEDIA("Media", 7)` y `DIFICIL("Difícil", 5)`, añadiendo el multiplicador de puntaje (`1.0`, `1.5`, `2.0`) y `getMultiplicador()` conforme a `docs/ers.md` §3.1 y §3.3.
+  3. **`ResultadoIntento`:** Se mantiene `ACIERTO`, `FALLO`, `REPETIDA`, `INVALIDA` y `PARTIDA_TERMINADA` para cubrir `US-03` y los intentos posteriores al fin de partida (`docs/test.md` `CP-11`).
+  4. **`VistaPartida`:** Se define como `record` inmutable con copias defensivas (`List.copyOf`) e incorpora `int aciertos` (número de posiciones reveladas en la palabra secreta, iniciando en `0`), `List<Character> letrasFalladas` (descartes separados de `letrasUsadas`) e `int puntaje` (`0` mientras esté `EN_CURSO` o `PERDIDA`; puntaje calculado al alcanzar `GANADA`). El constructor compacto garantiza además que `palabraSecreta` sea siempre `""` mientras `estado == EstadoJuego.EN_CURSO`.
+  5. **`Puntuacion`:** Se define como `record` inmutable con el esquema exacto del archivo CSV definido en `docs/ers.md` §3.3 (`nombre,palabra,dificultad,intentosRestantes,puntos`):
      ```java
      public record Puntuacion(
              String nombre,
@@ -23,7 +23,7 @@
              int intentosRestantes,
              int puntos)
      ```
-  6. **`dtos.ServicioJuego`:**
+  6. **`ServicioJuego`:**
      * `Puntuacion guardarPuntuacion(String nombre) throws IOException`: retorna el registro `Puntuacion` persistido y conserva la excepción verificada `IOException`.
      * `List<Puntuacion> obtenerTop10() throws IOException`: renombrado desde `top10()` para corresponder con la documentación (`docs/test.md`).
      * `Optional<Long> getSemilla()`: se mantiene `Optional<Long>` junto con `setSemilla(Long)` (`null` para modo aleatorio).
@@ -66,7 +66,7 @@
      * `eliminarPorId(I id)`
   3. **Inversión de Dependencias (DIP):**
      * La capa `dominio.*` permanece 100 % libre de `java.io`.
-     * Los orquestadores de casos de uso (`servicios.casosuso.*`) dependen **exclusivamente** de las abstracciones en `servicios.puertos.*` (`Repositorio<T, I>` y `GeneradorAleatorio`).
+     * Los orquestadores de casos de uso (`app.casosuso.*`) dependen **exclusivamente** de las abstracciones en `servicios.puertos.*` (`Repositorio<T, I>` y `GeneradorAleatorio`).
      * La capa `infraestructura.*` provee las implementaciones concretas de dichas interfaces (`RepositorioDiccionarioArchivo`, `RepositorioPuntuacionesCsv`, `GeneradorAleatorioSemilla`), inyectadas por constructor para facilitar pruebas unitarias aisladas con `@TempDir`.
 
 ---
@@ -89,13 +89,12 @@
 ## ADR-06: Aislamiento de Prueba SPI en `frontend` tras Registro de `servicios.JuegoAhorcado`
 
 * **Fecha:** 2026-12-09
-* **Estado:** Aprobada (excepción puntual autorizada en prueba unitaria de integración SPI)
-* **Contexto:** Al integrar las ramas de `backend` (`US-06`, `US-02`, `US-03`) en `main` local, se registró oficialmente el proveedor SPI `servicios.JuegoAhorcado` en [`backend/src/main/resources/META-INF/services/dtos.ServicioJuego`](backend/src/main/resources/META-INF/services/dtos.ServicioJuego). Esto provocó el fallo de la prueba [`PantallaDificultadTest.appSinBackendUsaServicioNoDisponible`](frontend/src/test/java/ahorcado/frontend/PantallaDificultadTest.java), que asumía la ausencia temporal del proveedor SPI en el classpath para afirmar `App.cargarServicio() instanceof ServicioNoDisponible`.
+* **Estado:** Aprobada (excepción puntual autorizada en prueba unitaria de integración SPI; descriptor actualizado a `app.dtos.ServicioJuego` en `ADR-08`)
+* **Contexto:** Al integrar las ramas de `backend` (`US-06`, `US-02`, `US-03`) en `main` local, se registró oficialmente el proveedor SPI `servicios.JuegoAhorcado` en [`backend/src/main/resources/META-INF/services/app.dtos.ServicioJuego`](backend/src/main/resources/META-INF/services/app.dtos.ServicioJuego) (originalmente `dtos.ServicioJuego`). Esto provocó el fallo de la prueba [`PantallaDificultadTest.appSinBackendUsaServicioNoDisponible`](frontend/src/test/java/ahorcado/frontend/PantallaDificultadTest.java), que asumía la ausencia temporal del proveedor SPI en el classpath para afirmar `App.cargarServicio() instanceof ServicioNoDisponible`.
 * **Decisión:**
-  1. **Sin modificar código de producción en `frontend/src/main`:** Se mantiene intacto [`App.cargarServicio()`](frontend/src/main/java/ahorcado/frontend/App.java) y toda la capa de presentación.
-  2. **Aislamiento de la prueba de respaldo (`fallback`):** En [`PantallaDificultadTest`](frontend/src/test/java/ahorcado/frontend/PantallaDificultadTest.java), `appSinBackendUsaServicioNoDisponible()` aísla temporalmente el `ContextClassLoader` ocultando `META-INF/services/dtos.ServicioJuego` (y restaurándolo en `finally`) para validar genuinamente el respaldo `ServicioNoDisponible` aun con el backend integrado.
-  3. **Validación positiva del SPI:** Se agrega `appConBackendCargaServicioSpi()` para verificar que `App.cargarServicio()` descubre una implementación real de `dtos.ServicioJuego` (distinta de `ServicioNoDisponible`) cuando el proveedor SPI está registrado.
-  4. **Verificación integral en ese hito:** `mvn -B verify` pasó al 100 % en `backend` (47 pruebas) y `frontend` (34 pruebas), cumpliendo JaCoCo ($\ge 70\%$), Checkstyle (`0` violaciones) y SpotBugs (`0` hallazgos).
+  1. **Aislamiento de la prueba de respaldo (`fallback`):** En [`PantallaDificultadTest`](frontend/src/test/java/ahorcado/frontend/PantallaDificultadTest.java), `appSinBackendUsaServicioNoDisponible()` aísla temporalmente el `ContextClassLoader` ocultando `META-INF/services/app.dtos.ServicioJuego` (y restaurándolo en `finally`) para validar genuinamente el respaldo `ServicioNoDisponible` aun con el backend integrado.
+  2. **Validación positiva del SPI:** Se agrega `appConBackendCargaServicioSpi()` para verificar que `App.cargarServicio()` descubre una implementación real de `app.dtos.ServicioJuego` (distinta de `ServicioNoDisponible`) cuando el proveedor SPI está registrado.
+  3. **Verificación integral en ese hito:** `mvn -B verify` pasó al 100 % en `backend` (47 pruebas) y `frontend` (34 pruebas), cumpliendo JaCoCo ($\ge 70\%$), Checkstyle (`0` violaciones) y SpotBugs (`0` hallazgos).
 
 ---
 
@@ -105,14 +104,36 @@
 * **Estado:** Aprobada
 * **Contexto:** Tras completar los 8 pasos del backlog de `backend` (`US-06`, `US-02`, `US-03`, `US-04`, `US-07`, `US-08`, `US-11`, `US-09`), el crecimiento incremental dejó dos orquestadores adicionales no contemplados en `docs/architecture.md` (`EvaluarFinPartidaUC` y `SeleccionarPalabraUC`), constructores telescópicos acumulados en `JuegoAhorcado`, el repositorio temporal `RepositorioDiccionarioMemoria` en `src/main` (ya reemplazado por `RepositorioDiccionarioArchivo` en `US-07`) y carpetas vacías heredadas en `backend/src/main/java/`.
 * **Decisiones:**
-  1. **Alineación exacta de `servicios.casosuso.*` (5 orquestadores):**
-     * Se absorbe `EvaluarFinPartidaUC` dentro de [`ProcesarIntentoLetraUC`](backend/src/main/java/servicios/casosuso/ProcesarIntentoLetraUC.java), evaluando `evaluarFin()` al registrar aciertos y fallos (`US-03 + US-04 + US-08`).
-     * Se absorbe `SeleccionarPalabraUC` dentro de [`IniciarPartidaUC`](backend/src/main/java/servicios/casosuso/IniciarPartidaUC.java), centralizando el filtrado por dificultad y selección reproducible sobre `Repositorio` y `GeneradorAleatorio` (`US-02 + US-07 + US-11`).
+  1. **Alineación exacta de los 5 orquestadores (`app.casosuso.*`, originalmente `servicios.casosuso.*`):**
+     * Se absorbe `EvaluarFinPartidaUC` dentro de [`ProcesarIntentoLetraUC`](backend/src/main/java/app/casosuso/ProcesarIntentoLetraUC.java), evaluando `evaluarFin()` al registrar aciertos y fallos (`US-03 + US-04 + US-08`).
+     * Se absorbe `SeleccionarPalabraUC` dentro de [`IniciarPartidaUC`](backend/src/main/java/app/casosuso/IniciarPartidaUC.java), centralizando el filtrado por dificultad y selección reproducible sobre `Repositorio` y `GeneradorAleatorio` (`US-02 + US-07 + US-11`).
   2. **Limpieza de producción y doble de prueba:**
      * Se traslada `RepositorioDiccionarioMemoria` de `backend/src/main` a [`backend/src/test/java/infraestructura/RepositorioDiccionarioMemoria.java`](backend/src/test/java/infraestructura/RepositorioDiccionarioMemoria.java) como doble de prueba aislado en memoria.
-     * Se eliminan los directorios vacíos heredados (`app/`, `controllers/`, `domain/`, `services/`).
+     * Se eliminan los directorios vacíos heredados (`controllers/`, `domain/`, `services/`).
   3. **Simplificación de la fachada SPI [`JuegoAhorcado`](backend/src/main/java/servicios/JuegoAhorcado.java):**
      * Se consolidan los constructores telescópicos en el constructor SPI sin argumentos (`public JuegoAhorcado()`), un constructor paquete-privado respaldado por el `record Dependencias` y factorías mínimas de prueba (`conDiccionario`, `conPuntuaciones`, `conDependencias`, `conEstadoInicial`).
   4. **Componentes adicionales conservados y sincronizados en documentación:**
      * Se documentan explícitamente en [`docs/architecture.md`](docs/architecture.md) y [`docs/ers.md`](docs/ers.md) los componentes introducidos para cumplir DIP, SRP e inmutabilidad: `dominio.EntradaDiccionario`, `dominio.NormalizadorAcentos`, `servicios.puertos.Repositorio`, `servicios.puertos.GeneradorAleatorio` e `infraestructura.GeneradorAleatorioSemilla`.
-  5. **Verificación final:** `mvn -B clean verify` aprueba al 100 % en `backend` (`92` pruebas, `99.39 %` cobertura de líneas JaCoCo) y `frontend` (`49` pruebas), con `0` violaciones de Checkstyle y `0` hallazgos de SpotBugs.
+
+---
+
+## ADR-08: Reorganización Final de Paquetes (`app.*` en `backend` y Modularización de `frontend`)
+
+* **Fecha:** 2026-12-10
+* **Estado:** Aprobada
+* **Contexto:** Tras integrarse todas las historias de `frontend` (`US-01` a `US-11`) y la suite de pruebas de aceptación e integración E2E (`IntegracionFrontBackTest`), se realizó una reorganización final de paquetes para agrupar la capa de aplicación del `backend` bajo `app.*` y modularizar la capa de presentación de `frontend` por responsabilidad.
+* **Decisiones:**
+  1. **Reorganización de paquetes en `backend`:**
+     * `dtos.*` $\rightarrow$ **`app.dtos.*`** (`backend/src/main/java/app/dtos/`).
+     * `servicios.casosuso.*` $\rightarrow$ **`app.casosuso.*`** (`backend/src/main/java/app/casosuso/`).
+     * Descriptor SPI renombrado de `META-INF/services/dtos.ServicioJuego` a **[`META-INF/services/app.dtos.ServicioJuego`](backend/src/main/resources/META-INF/services/app.dtos.ServicioJuego)** (contenido: `servicios.JuegoAhorcado`).
+  2. **Reorganización modular de `frontend`:**
+     * Punto de entrada `App` trasladado a [`ahorcado.frontend.app.bootstrap.App`](frontend/src/main/java/ahorcado/frontend/app/bootstrap/App.java) (actualizando `<main.class>` en `frontend/pom.xml` y el método `public static ServicioJuego cargarServicio()`).
+     * Vistas de consola agrupadas en `views.*` (`PantallaAyuda`, `PantallaConfiguracion`, `PantallaDificultad`, `PantallaPartida`, `PantallaPuntuaciones`).
+     * Recursos de presentación y enrutamiento agrupados en `resources.*` (`DibujoAhorcado`, `MensajesPartida`, `MenuPrincipal`, `OpcionMenu`, `ServicioNoDisponible`).
+     * Servicio de consola agrupado en `services.Consola`.
+  3. **Ajustes de compatibilidad y calidad autorizados:**
+     * Eliminación de importaciones con comodín (`AvoidStarImport`) en `ContratosDtoTest` y `MenuPrincipal`.
+     * Actualización del filtro de aislamiento SPI en `PantallaDificultadTest` a `META-INF/services/app.dtos.ServicioJuego`.
+     * Ampliación de `IntegracionFrontBackTest.ceroAcoplamientoDirecto()` (Criterio 4.1) para prohibir también importaciones de `app.casosuso.*` en `frontend/src/main/java`.
+  4. **Verificación integral final:** `mvn -B clean verify` aprueba al 100 % con **`154` pruebas totales** (`92` en `backend` + `62` en `frontend`, incluyendo las `10` pruebas E2E de `IntegracionFrontBackTest`), cobertura JaCoCo **`99.39 %`** en `backend` y **`99.28 %`** en `frontend`, `0` violaciones de Checkstyle, `0` hallazgos de SpotBugs y ejecución verificada del JAR empaquetado (`frontend/target/ahorcado.jar`).

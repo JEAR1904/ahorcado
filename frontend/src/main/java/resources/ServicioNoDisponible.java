@@ -1,10 +1,10 @@
-package ahorcado.frontend;
+package resources;
 
-import dtos.Dificultad;
-import dtos.Puntuacion;
-import dtos.ResultadoIntento;
-import dtos.ServicioJuego;
-import dtos.VistaPartida;
+import app.dtos.Dificultad;
+import app.dtos.Puntuacion;
+import app.dtos.ResultadoIntento;
+import app.dtos.ServicioJuego;
+import app.dtos.VistaPartida;
 import java.util.List;
 import java.util.Optional;
 

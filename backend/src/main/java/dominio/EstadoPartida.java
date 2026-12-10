@@ -1,8 +1,8 @@
 package dominio;
 
-import dtos.Dificultad;
-import dtos.EstadoJuego;
-import dtos.VistaPartida;
+import app.dtos.Dificultad;
+import app.dtos.EstadoJuego;
+import app.dtos.VistaPartida;
 import java.util.ArrayList;
 import java.util.List;
 

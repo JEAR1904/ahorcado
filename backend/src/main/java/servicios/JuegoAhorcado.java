@@ -1,24 +1,24 @@
 package servicios;
 
+import app.casosuso.ConfigurarDificultadUC;
+import app.casosuso.ConfigurarJuegoUC;
+import app.casosuso.GestionarPuntuacionesUC;
+import app.casosuso.IniciarPartidaUC;
+import app.casosuso.ProcesarIntentoLetraUC;
+import app.dtos.Dificultad;
+import app.dtos.Puntuacion;
+import app.dtos.ResultadoIntento;
+import app.dtos.ServicioJuego;
+import app.dtos.VistaPartida;
 import dominio.ConfiguracionJuego;
 import dominio.EntradaDiccionario;
 import dominio.EstadoPartida;
-import dtos.Dificultad;
-import dtos.Puntuacion;
-import dtos.ResultadoIntento;
-import dtos.ServicioJuego;
-import dtos.VistaPartida;
 import infraestructura.GeneradorAleatorioSemilla;
 import infraestructura.RepositorioDiccionarioArchivo;
 import infraestructura.RepositorioPuntuacionesCsv;
 import java.io.IOException;
 import java.util.List;
 import java.util.Optional;
-import servicios.casosuso.ConfigurarDificultadUC;
-import servicios.casosuso.ConfigurarJuegoUC;
-import servicios.casosuso.GestionarPuntuacionesUC;
-import servicios.casosuso.IniciarPartidaUC;
-import servicios.casosuso.ProcesarIntentoLetraUC;
 import servicios.puertos.GeneradorAleatorio;
 import servicios.puertos.Repositorio;
 
@@ -26,7 +26,7 @@ import servicios.puertos.Repositorio;
  * Fachada SPI de la capa de negocio ({@link ServicioJuego}) descubierta via {@link java.util.ServiceLoader}.
  *
  * <p>Delega cada historia de usuario a los cinco orquestadores de casos de uso dedicados en
- * {@code servicios.casosuso.*}, manteniendo separadas las reglas de dominio de la interfaz SPI.</p>
+ * {@code app.casosuso.*}, manteniendo separadas las reglas de dominio de la interfaz SPI.</p>
  */
 public class JuegoAhorcado implements ServicioJuego {
 

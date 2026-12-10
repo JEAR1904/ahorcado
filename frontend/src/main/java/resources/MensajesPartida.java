@@ -1,7 +1,7 @@
-package ahorcado.frontend;
+package resources;
 
-import dtos.ResultadoIntento;
-import dtos.VistaPartida;
+import app.dtos.ResultadoIntento;
+import app.dtos.VistaPartida;
 
 /**
  * Textos que ve el jugador durante y al final de la partida (US-04, tarea #22).

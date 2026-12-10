@@ -1,7 +1,7 @@
 package infraestructura;
 
 import dominio.EntradaDiccionario;
-import dtos.Dificultad;
+import app.dtos.Dificultad;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.IOException;

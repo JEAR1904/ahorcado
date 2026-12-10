@@ -1,4 +1,4 @@
-package dtos;
+package app.dtos;
 
 /**
  * Respuesta del back a una letra propuesta (US-03).

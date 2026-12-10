@@ -1,4 +1,4 @@
-package ahorcado.frontend;
+package resources;
 
 /**
  * Dibujo ASCII del ahorcado que avanza con los fallos (US-05).

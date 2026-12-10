@@ -5,13 +5,18 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import app.dtos.Dificultad;
+import app.dtos.EstadoJuego;
+import app.dtos.Puntuacion;
+import app.dtos.ResultadoIntento;
+import app.dtos.VistaPartida;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 /**
- * Pruebas unitarias de los contratos inmutables y enumerados del paquete {@code dtos}.
+ * Pruebas unitarias de los contratos inmutables y enumerados del paquete {@code app.dtos}.
  */
 class ContratosDtoTest {
 

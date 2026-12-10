@@ -1,6 +1,7 @@
-package ahorcado.frontend;
+package views;
 
-import dtos.Dificultad;
+import services.Consola;
+import app.dtos.Dificultad;
 
 /**
  * Pantalla de Ayuda: reglas, comandos y ejemplo de partida (US-10).

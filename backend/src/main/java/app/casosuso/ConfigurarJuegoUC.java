@@ -1,4 +1,4 @@
-package servicios.casosuso;
+package app.casosuso;
 
 import dominio.ConfiguracionJuego;
 import java.util.Optional;

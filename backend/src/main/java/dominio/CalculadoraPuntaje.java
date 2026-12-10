@@ -1,6 +1,6 @@
 package dominio;
 
-import dtos.Dificultad;
+import app.dtos.Dificultad;
 
 /**
  * Regla pura de dominio para el calculo determinista del puntaje al ganar una partida (US-04, US-09).

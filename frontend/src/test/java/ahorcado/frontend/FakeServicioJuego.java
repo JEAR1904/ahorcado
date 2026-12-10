@@ -1,11 +1,11 @@
 package ahorcado.frontend;
 
-import dtos.Dificultad;
-import dtos.EstadoJuego;
-import dtos.Puntuacion;
-import dtos.ResultadoIntento;
-import dtos.ServicioJuego;
-import dtos.VistaPartida;
+import app.dtos.Dificultad;
+import app.dtos.EstadoJuego;
+import app.dtos.Puntuacion;
+import app.dtos.ResultadoIntento;
+import app.dtos.ServicioJuego;
+import app.dtos.VistaPartida;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.LinkedHashSet;

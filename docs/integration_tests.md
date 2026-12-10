@@ -7,18 +7,18 @@
 
 ## 1. Objetivo de la Suite de Integración
 
-Validar que las dos capas desacopladas del sistema —**Capa de Presentación (`frontend`)** y **Capa de Negocio e Infraestructura (`backend`)**— se descubren dinámicamente mediante `java.util.ServiceLoader` sobre `dtos.ServicioJuego` y ejecutan sin errores todos los flujos funcionales de extremo a extremo (`US-01` a `US-11`), sin depender de implementaciones simuladas (`FakeServicioJuego`).
+Validar que las dos capas desacopladas del sistema —**Capa de Presentación (`frontend`)** y **Capa de Negocio e Infraestructura (`backend`)**— se descubren dinámicamente mediante `java.util.ServiceLoader` sobre `app.dtos.ServicioJuego` y ejecutan sin errores todos los flujos funcionales de extremo a extremo (`US-01` a `US-11`), sin depender de implementaciones simuladas (`FakeServicioJuego`).
 
 ---
 
 ## 2. Arquitectura del Banco de Pruebas de Integración
 
 1. **Desacoplamiento de Módulos (Nivel Reactor Maven):**
-   * En el `pom.xml` raíz, `frontend` compila exclusivamente contra `dtos.*` (`backend`).
-   * Durante las pruebas de integración de sistema (o en un perfil/paquete de integración tras empaquetar ambos módulos), se verifica que `ServiceLoader.load(ServicioJuego.class)` resuelva la implementación real `servicios.JuegoAhorcado` registrada en `META-INF/services/dtos.ServicioJuego` (evitando caer en el fallback `ServicioNoDisponible`).
+   * En el `pom.xml` raíz, `frontend` compila exclusivamente contra `app.dtos.*` (`backend`).
+   * Durante las pruebas de integración de sistema (o en un perfil/paquete de integración tras empaquetar ambos módulos), se verifica que `ServiceLoader.load(ServicioJuego.class)` resuelva la implementación real `servicios.JuegoAhorcado` registrada en `META-INF/services/app.dtos.ServicioJuego` (evitando caer en el fallback `resources.ServicioNoDisponible`).
 2. **Simulación de Consola Interactiva (`System.in` / `System.out`):**
-   * Redirección controlada de `InputStream` (secuencia de opciones de menú y letras) y captura de `ByteArrayOutputStream` para validar la salida real renderizada por `App`, `MenuPrincipal`, `PantallaPartida`, `PantallaDificultad`, `PantallaConfiguracion` y `PantallaPuntuaciones` conectadas a `servicios.JuegoAhorcado`.
-3. **Aislamiento de Persistencia (`@TempDir` + `AHORCADO_DATA_DIR`):**
+   * Redirección controlada de `InputStream` (secuencia de opciones de menú y letras) y captura de `ByteArrayOutputStream` para validar la salida real renderizada por `ahorcado.frontend.app.bootstrap.App`, `resources.MenuPrincipal`, `views.PantallaPartida`, `views.PantallaDificultad`, `views.PantallaConfiguracion` y `views.PantallaPuntuaciones` conectadas a `servicios.JuegoAhorcado`.
+3. **Aislamiento de Persistencia (`Files.createTempDirectory` + `AHORCADO_DATA_DIR`):**
    * Cada escenario de integración utiliza directorios temporales aislados con archivos reales `palabras.txt` y `puntuaciones.csv` para garantizar pruebas deterministas y repetibles.
 
 ---
@@ -39,17 +39,17 @@ Validar que las dos capas desacopladas del sistema —**Capa de Presentación (`
 
 ## 4. Criterios de Aceptación de Integración
 
-1. **Cero acoplamiento directo:** Ninguna clase de `frontend/src/main` importa paquetes `dominio.*`, `servicios.*` o `infraestructura.*`; toda comunicación ocurre exclusivamente mediante `dtos.*`.
-2. **Coexistencia con suites unitarias:** La ejecución de `mvn -B verify` mantiene al 100 % en verde las suites unitarias de `backend` (`CP-04` a `CP-27`) y `frontend` (`CP-01` a `CP-03`, `CP-14`, `CP-15`, `CP-24`, `CP-25`), sumando las pruebas de integración `INT-01` a `INT-07` con cobertura JaCoCo $\ge 70\%$.
+1. **Cero acoplamiento directo:** Ninguna clase de `frontend/src/main` importa paquetes `dominio.*`, `servicios.*`, `app.casosuso.*` o `infraestructura.*`; toda comunicación ocurre exclusivamente mediante `app.dtos.*`.
+2. **Coexistencia con suites unitarias:** La ejecución de `mvn -B clean verify` mantiene al 100 % en verde las suites unitarias de `backend` (`92` pruebas, `CP-04` a `CP-27`) y `frontend` (`52` pruebas unitarias `CP-01` a `CP-03`, `CP-14`, `CP-15`, `CP-24`, `CP-25`), sumando las `10` pruebas de integración `INT-01` a `INT-07` y Criterio 4.1 (`154` pruebas totales) con cobertura JaCoCo $\ge 70\%$ (`99.39 %` en `backend` y `99.28 %` en `frontend`).
 
 ---
 
 ## 5. Implementación y Ejecución
 
-Las pruebas de integración están en el módulo `frontend`, que en el `pom.xml` depende de `backend`, así que en las pruebas están disponibles la implementación real `servicios.JuegoAhorcado` y su registro en `META-INF/services/dtos.ServicioJuego`.
+Las pruebas de integración están en el módulo `frontend`, que en el `pom.xml` depende de `backend`, así que en las pruebas están disponibles la implementación real `servicios.JuegoAhorcado` y su registro en `META-INF/services/app.dtos.ServicioJuego`.
 
 * **`frontend/src/test/java/ahorcado/frontend/IntegracionFrontBackTest.java`:** escenarios `INT-01` a `INT-07` y el criterio 4.1.
-* **`frontend/src/test/java/ahorcado/frontend/ProcesoJuego.java`:** arranca `ahorcado.frontend.App` en un **proceso Java separado** (igual que en producción), con la variable de entorno `AHORCADO_DATA_DIR` apuntando a una carpeta temporal propia de cada prueba. Le escribe las opciones y letras por la entrada estándar y captura todo lo que imprime la consola.
+* **`frontend/src/test/java/ahorcado/frontend/ProcesoJuego.java`:** arranca `ahorcado.frontend.app.bootstrap.App` en un **proceso Java separado** (igual que en producción), con la variable de entorno `AHORCADO_DATA_DIR` apuntando a una carpeta temporal propia de cada prueba. Le escribe las opciones y letras por la entrada estándar y captura todo lo que imprime la consola.
 
 Se usa un proceso separado porque el backend lee `AHORCADO_DATA_DIR` con `System.getenv`, y una prueba no puede cambiar las variables de entorno de su propio proceso. Así cada escenario usa archivos reales (`palabras.txt` y `puntuaciones.csv`) sin tocar la carpeta `data/` del repositorio.
 
@@ -64,9 +64,9 @@ Se usa un proceso separado porque el backend lee `AHORCADO_DATA_DIR` con `System
 | `INT-06` | `int06AcentosActivadosYSemilla` | Desde Configuración se desactiva y reactiva la normalización y se fija la semilla `42`; en `ÁRBOL`, `a` es acierto y se muestra `Á _ _ _ _`. |
 | `INT-06` | `int06AcentosDesactivados` | Con la normalización desactivada, `a` en `ÁRBOL` es fallo y resta un intento. |
 | `INT-07` | `int07DirectorioDeDatosPersistente` | Con la misma carpeta de datos en dos ejecuciones (dos arranques del juego): la primera lee el `palabras.txt` de la carpeta y guarda el récord; la segunda muestra ese récord en el Top 10. |
-| Criterio 4.1 | `ceroAcoplamientoDirecto` | Ningún archivo de `frontend/src/main/java` importa `dominio.*`, `servicios.*` ni `infraestructura.*`. |
+| Criterio 4.1 | `ceroAcoplamientoDirecto` | Ningún archivo de `frontend/src/main/java` importa `dominio.*`, `servicios.*`, `app.casosuso.*` ni `infraestructura.*`. |
 
-**Ejecución:** las pruebas corren con el resto de la suite en `mvn -B verify` (localmente y en el pipeline de GitHub Actions). Para correr solo las de integración:
+**Ejecución:** las pruebas corren con el resto de la suite en `mvn -B clean verify` (localmente y en el pipeline de GitHub Actions). Para correr solo las de integración:
 
 ```bash
 mvn -B -pl frontend -am verify -Dtest=IntegracionFrontBackTest -Dsurefire.failIfNoSpecifiedTests=false

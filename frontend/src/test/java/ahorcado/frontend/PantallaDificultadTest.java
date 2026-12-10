@@ -6,8 +6,9 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import dtos.Dificultad;
-import dtos.ServicioJuego;
+import ahorcado.frontend.app.bootstrap.App;
+import app.dtos.Dificultad;
+import app.dtos.ServicioJuego;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -19,6 +20,9 @@ import java.util.Enumeration;
 import java.util.Optional;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import resources.MenuPrincipal;
+import resources.ServicioNoDisponible;
+import views.PantallaDificultad;
 
 /**
  * Pruebas del menu de dificultad (US-06, tarea #25) y de la conexion del menu con el servicio.
@@ -128,7 +132,7 @@ class PantallaDificultadTest {
         ClassLoader sinProveedorSpi = new ClassLoader(original) {
             @Override
             public Enumeration<URL> getResources(String name) throws IOException {
-                if ("META-INF/services/dtos.ServicioJuego".equals(name)) {
+                if ("META-INF/services/app.dtos.ServicioJuego".equals(name)) {
                     return Collections.emptyEnumeration();
                 }
                 return super.getResources(name);

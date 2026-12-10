@@ -1,7 +1,9 @@
-package ahorcado.frontend;
+package ahorcado.frontend.app.bootstrap;
 
-import dtos.ServicioJuego;
+import app.dtos.ServicioJuego;
 import java.util.ServiceLoader;
+import resources.MenuPrincipal;
+import resources.ServicioNoDisponible;
 
 /**
  * Punto de entrada del Juego del Ahorcado (modulo frontend).
@@ -16,12 +18,12 @@ public final class App {
 
     /**
      * Busca la implementacion del backend registrada en
-     * {@code META-INF/services/dtos.ServicioJuego}. Si todavia no existe,
+     * {@code META-INF/services/app.dtos.ServicioJuego}. Si todavia no existe,
      * usa {@link ServicioNoDisponible}.
      *
      * @return servicio del juego
      */
-    static ServicioJuego cargarServicio() {
+    public static ServicioJuego cargarServicio() {
         return ServiceLoader.load(ServicioJuego.class).findFirst().orElseGet(ServicioNoDisponible::new);
     }
 

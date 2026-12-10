@@ -4,7 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-import dtos.Dificultad;
+import app.dtos.Dificultad;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 

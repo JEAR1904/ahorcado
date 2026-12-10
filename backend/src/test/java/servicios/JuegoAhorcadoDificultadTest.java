@@ -5,8 +5,8 @@ import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import dominio.ConfiguracionJuego;
-import dtos.Dificultad;
-import dtos.ServicioJuego;
+import app.dtos.Dificultad;
+import app.dtos.ServicioJuego;
 import infraestructura.GeneradorAleatorioSemilla;
 import infraestructura.RepositorioDiccionarioMemoria;
 import infraestructura.RepositorioPuntuacionesCsv;
@@ -14,11 +14,11 @@ import java.util.List;
 import java.util.ServiceLoader;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import servicios.casosuso.ConfigurarDificultadUC;
-import servicios.casosuso.ConfigurarJuegoUC;
-import servicios.casosuso.GestionarPuntuacionesUC;
-import servicios.casosuso.IniciarPartidaUC;
-import servicios.casosuso.ProcesarIntentoLetraUC;
+import app.casosuso.ConfigurarDificultadUC;
+import app.casosuso.ConfigurarJuegoUC;
+import app.casosuso.GestionarPuntuacionesUC;
+import app.casosuso.IniciarPartidaUC;
+import app.casosuso.ProcesarIntentoLetraUC;
 
 /**
  * Pruebas unitarias TDD para la historia US-06 (CP-12 y CP-13):

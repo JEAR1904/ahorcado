@@ -1,10 +1,10 @@
-package servicios.casosuso;
+package app.casosuso;
 
 import dominio.ConfiguracionJuego;
 import dominio.EntradaDiccionario;
 import dominio.EstadoPartida;
 import dominio.PalabraOculta;
-import dtos.Dificultad;
+import app.dtos.Dificultad;
 import java.io.IOException;
 import java.util.List;
 import java.util.Random;

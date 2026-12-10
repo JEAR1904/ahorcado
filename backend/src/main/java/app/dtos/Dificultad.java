@@ -1,4 +1,4 @@
-package dtos;
+package app.dtos;
 
 /**
  * Niveles de dificultad, intentos permitidos (US-06) y multiplicador de puntaje (US-09).

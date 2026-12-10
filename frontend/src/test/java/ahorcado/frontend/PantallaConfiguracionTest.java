@@ -11,6 +11,8 @@ import java.nio.charset.StandardCharsets;
 import java.util.Optional;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import resources.MenuPrincipal;
+import views.PantallaConfiguracion;
 
 /**
  * Pruebas de Configuracion: acentos (US-08, tarea #34) y semilla (US-11, tarea #43).

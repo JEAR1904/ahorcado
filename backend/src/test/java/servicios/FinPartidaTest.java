@@ -8,16 +8,16 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import dominio.EntradaDiccionario;
 import dominio.EstadoPartida;
 import dominio.PalabraOculta;
-import dtos.Dificultad;
-import dtos.EstadoJuego;
-import dtos.ResultadoIntento;
-import dtos.ServicioJuego;
-import dtos.VistaPartida;
+import app.dtos.Dificultad;
+import app.dtos.EstadoJuego;
+import app.dtos.ResultadoIntento;
+import app.dtos.ServicioJuego;
+import app.dtos.VistaPartida;
 import infraestructura.RepositorioDiccionarioMemoria;
 import java.util.List;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import servicios.casosuso.ProcesarIntentoLetraUC;
+import app.casosuso.ProcesarIntentoLetraUC;
 import servicios.puertos.Repositorio;
 
 /**

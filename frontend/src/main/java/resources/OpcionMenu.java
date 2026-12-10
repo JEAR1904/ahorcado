@@ -1,4 +1,4 @@
-package ahorcado.frontend;
+package resources;
 
 import java.util.Optional;
 

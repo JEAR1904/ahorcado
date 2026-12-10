@@ -1,6 +1,6 @@
 # TEST.md — Especificación de Pruebas TDD, Calidad y Cobertura
 
-Este documento detalla la estrategia de verificación automatizada para la **Capa de Negocio e Infraestructura (`backend/`)** bajo **JUnit 5**, **JaCoCo**, **Checkstyle** y **SpotBugs**.
+Este documento detalla la estrategia de verificación automatizada para la **Capa de Negocio e Infraestructura (`backend/`)** bajo **JUnit 5**, **JaCoCo**, **Checkstyle** y **SpotBugs**, así como el resumen de calidad integral del proyecto (`backend` + `frontend` + integración E2E).
 
 ---
 
@@ -8,7 +8,7 @@ Este documento detalla la estrategia de verificación automatizada para la **Cap
 
 1. **Ciclo Rojo $\rightarrow$ Verde $\rightarrow$ Refactor:**
    * Toda prueba unitaria nace antes que la implementación de producción (`commit test:`).
-   * Las pruebas validan tanto el comportamiento observable a través de la fachada SPI `servicios.JuegoAhorcado` (`dtos.ServicioJuego`) como las reglas internas de los orquestadores (`servicios.casosuso.*`), entidades puras (`dominio.*`), contratos (`dtos.*`) y adaptadores (`infraestructura.*`).
+   * Las pruebas validan tanto el comportamiento observable a través de la fachada SPI `servicios.JuegoAhorcado` (`app.dtos.ServicioJuego`) como las reglas internas de los orquestadores (`app.casosuso.*`), entidades puras (`dominio.*`), contratos (`app.dtos.*`) y adaptadores (`infraestructura.*`).
 2. **Aislamiento de Sistema de Archivos (`@TempDir` y Doble en Memoria):**
    * Ninguna prueba depende de rutas absolutas locales ni ensucia la carpeta `data/` del repositorio.
    * Para pruebas unitarias de lógica de juego (`US-02`, `US-03`, `US-04`, `US-08`), se utiliza el doble de prueba en memoria `infraestructura.RepositorioDiccionarioMemoria` (ubicado exclusivamente en `backend/src/test/java/`).
@@ -20,7 +20,7 @@ Este documento detalla la estrategia de verificación automatizada para la **Cap
 
 ## 2. Especificación Detallada de Suites de Prueba por Historia (Backend)
 
-### Suite 0 — Contratos Públicos SPI (`dtos.*`)
+### Suite 0 — Contratos Públicos SPI (`app.dtos.*`)
 * **Clase implementada:** `dtos.ContratosDtoTest`
 * Valida valores y multiplicadores de `Dificultad`, constantes de `EstadoJuego` y `ResultadoIntento`, invariantes e inmutabilidad de `VistaPartida` (incluido ocultamiento de `palabraSecreta` en `EN_CURSO`) y `Puntuacion`.
 
@@ -103,14 +103,14 @@ Este documento detalla la estrategia de verificación automatizada para la **Cap
 Desde la raíz del proyecto, el pipeline y la verificación local ejecutan:
 
 ```bash
-# Compilación, pruebas JUnit 5, Checkstyle, SpotBugs y reporte JaCoCo
-mvn -B verify
+# Compilación, pruebas JUnit 5 (unitarias + aceptación E2E), Checkstyle, SpotBugs y reporte JaCoCo
+mvn -B clean verify
 ```
 
-| Herramienta | Criterio de Aprobación Obligatorio | Estado Actual (`backend`) |
-| :--- | :--- | :--- |
-| **JDK / Compiler** | Compilación limpia bajo **JDK 17**. | Aprobado (`-Xlint:all`) |
-| **JUnit 5 (Surefire)** | `0` fallos y `0` errores en todos los módulos. | `92` pruebas aprobadas (`0` fallos) |
-| **JaCoCo** | Cobertura de líneas **$\ge 70\%$** en `backend`. | `99.39 %` líneas (`95.61 %` ramas) |
-| **Checkstyle** | `0` violaciones (`config/checkstyle/checkstyle.xml`: 4 espacios, `{}` obligatorias, $\le 120$ caracteres/línea, sin `import *`). | `0` violaciones |
-| **SpotBugs** | `0` bugs detectados (`config/spotbugs/spotbugs-exclude.xml`). | `0` hallazgos |
+| Herramienta | Criterio de Aprobación Obligatorio | Estado Actual (`backend`) | Estado Actual (`frontend` + E2E) |
+| :--- | :--- | :--- | :--- |
+| **JDK / Compiler** | Compilación limpia bajo **JDK 17**. | Aprobado (`-Xlint:all`) | Aprobado (`-Xlint:all`) |
+| **JUnit 5 (Surefire)** | `0` fallos y `0` errores en todos los módulos. | `92` pruebas aprobadas (`0` fallos) | `62` pruebas aprobadas (`52` unitarias + `10` E2E en `IntegracionFrontBackTest`) |
+| **JaCoCo** | Cobertura de líneas **$\ge 70\%$** por módulo. | `99.39 %` líneas (`95.61 %` ramas) | `99.28 %` líneas (`96.88 %` ramas) |
+| **Checkstyle** | `0` violaciones (`config/checkstyle/checkstyle.xml`: 4 espacios, `{}` obligatorias, $\le 120$ caracteres/línea, sin `import *`). | `0` violaciones | `0` violaciones |
+| **SpotBugs** | `0` bugs detectados (`config/spotbugs/spotbugs-exclude.xml`). | `0` hallazgos | `0` hallazgos |

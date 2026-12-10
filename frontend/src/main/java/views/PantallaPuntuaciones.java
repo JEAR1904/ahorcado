@@ -1,7 +1,8 @@
-package ahorcado.frontend;
+package views;
 
-import dtos.Puntuacion;
-import dtos.ServicioJuego;
+import services.Consola;
+import app.dtos.Puntuacion;
+import app.dtos.ServicioJuego;
 import java.io.IOException;
 import java.util.List;
 import java.util.Objects;

@@ -1,4 +1,4 @@
-package dtos;
+package app.dtos;
 
 import java.io.IOException;
 import java.util.List;

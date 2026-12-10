@@ -4,10 +4,10 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import dtos.Dificultad;
-import dtos.EstadoJuego;
-import dtos.ResultadoIntento;
-import dtos.VistaPartida;
+import app.dtos.Dificultad;
+import app.dtos.EstadoJuego;
+import app.dtos.ResultadoIntento;
+import app.dtos.VistaPartida;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
@@ -16,6 +16,9 @@ import java.util.Arrays;
 import java.util.List;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import resources.MensajesPartida;
+import resources.MenuPrincipal;
+import views.PantallaPartida;
 
 /**
  * Pruebas de la pantalla de juego y de los mensajes de victoria y derrota (US-04, tarea #22).

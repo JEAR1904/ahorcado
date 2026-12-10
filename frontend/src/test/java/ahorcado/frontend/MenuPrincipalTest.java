@@ -11,6 +11,8 @@ import java.nio.charset.StandardCharsets;
 import java.util.Optional;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import resources.MenuPrincipal;
+import resources.OpcionMenu;
 
 /**
  * Pruebas del menu principal (US-01, tarea #14).

@@ -1,5 +1,7 @@
 package ahorcado.frontend;
 
+import services.Consola;
+
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;

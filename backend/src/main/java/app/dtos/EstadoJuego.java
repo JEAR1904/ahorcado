@@ -1,4 +1,4 @@
-package dtos;
+package app.dtos;
 
 /**
  * Estado del ciclo de vida de una partida (US-04).

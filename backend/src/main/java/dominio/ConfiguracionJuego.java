@@ -1,6 +1,6 @@
 package dominio;
 
-import dtos.Dificultad;
+import app.dtos.Dificultad;
 import java.util.Optional;
 
 /**

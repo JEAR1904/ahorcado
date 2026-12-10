@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import ahorcado.frontend.app.bootstrap.App;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
@@ -22,6 +23,11 @@ import java.util.stream.Stream;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import resources.DibujoAhorcado;
+import resources.MenuPrincipal;
+import resources.OpcionMenu;
+import resources.ServicioNoDisponible;
+import views.PantallaPuntuaciones;
 
 /**
  * Pruebas de integracion de extremo a extremo frontend - backend (docs/integration_tests.md).
@@ -208,7 +214,7 @@ class IntegracionFrontBackTest {
     }
 
     @Test
-    @DisplayName("Criterio 4.1: ninguna clase de frontend/src/main importa dominio, servicios o infraestructura")
+    @DisplayName("Criterio 4.1: frontend/src/main no importa dominio, servicios, app.casosuso ni infraestructura")
     void ceroAcoplamientoDirecto() throws IOException {
         Path codigoFront = Path.of(System.getProperty("basedir", ".")).resolve("src/main/java");
         assertTrue(Files.isDirectory(codigoFront), "No se encontro " + codigoFront.toAbsolutePath());
@@ -217,9 +223,10 @@ class IntegracionFrontBackTest {
         try (Stream<Path> archivos = Files.walk(codigoFront)) {
             fuentes = archivos.filter(p -> p.toString().endsWith(".java")).collect(Collectors.toList());
         }
+        String patronProhibido = "\\s*import\\s+(static\\s+)?(dominio|servicios|infraestructura|app\\.casosuso)\\..*";
         for (Path archivo : fuentes) {
             for (String linea : Files.readAllLines(archivo, StandardCharsets.UTF_8)) {
-                if (linea.matches("\\s*import\\s+(static\\s+)?(dominio|servicios|infraestructura)\\..*")) {
+                if (linea.matches(patronProhibido)) {
                     prohibidos.add(archivo.getFileName() + ": " + linea.trim());
                 }
             }

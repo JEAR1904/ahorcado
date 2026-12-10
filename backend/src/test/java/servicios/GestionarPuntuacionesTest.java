@@ -5,11 +5,11 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import dominio.EntradaDiccionario;
-import dtos.Dificultad;
-import dtos.EstadoJuego;
-import dtos.Puntuacion;
-import dtos.ServicioJuego;
-import dtos.VistaPartida;
+import app.dtos.Dificultad;
+import app.dtos.EstadoJuego;
+import app.dtos.Puntuacion;
+import app.dtos.ServicioJuego;
+import app.dtos.VistaPartida;
 import infraestructura.RepositorioDiccionarioMemoria;
 import infraestructura.RepositorioPuntuacionesCsv;
 import java.io.IOException;
@@ -20,8 +20,8 @@ import java.util.List;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
-import servicios.casosuso.GestionarPuntuacionesUC;
-import servicios.casosuso.IniciarPartidaUC;
+import app.casosuso.GestionarPuntuacionesUC;
+import app.casosuso.IniciarPartidaUC;
 import servicios.puertos.Repositorio;
 
 /**

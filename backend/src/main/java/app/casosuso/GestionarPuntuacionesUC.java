@@ -1,9 +1,9 @@
-package servicios.casosuso;
+package app.casosuso;
 
 import dominio.CalculadoraPuntaje;
 import dominio.EstadoPartida;
-import dtos.EstadoJuego;
-import dtos.Puntuacion;
+import app.dtos.EstadoJuego;
+import app.dtos.Puntuacion;
 import java.io.IOException;
 import java.util.Comparator;
 import java.util.List;

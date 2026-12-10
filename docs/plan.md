@@ -9,26 +9,27 @@
 * **Meza Escobar César Eduardo (`Ceduardome1`)** — Responsable de **Capa Backend — Lógica de Negocio y Persistencia**
 
 **Repositorio:** `https://github.com/Ceduardome1/MetodosAgiles_Final_Ahorcado`  
-**Fecha de actualización:** 9 de diciembre de 2026
+**Fecha de actualización:** 10 de diciembre de 2026
 
 ---
 
 ## 0\. Checklist de Ejecución por Capa y Orden de Dependencia
 
-La ejecución técnica del proyecto se divide por capas arquitectónicas desacopladas mediante el patrón SPI (`java.util.ServiceLoader` sobre la interfaz `dtos.ServicioJuego`):
+La ejecución técnica del proyecto se divide por capas arquitectónicas desacopladas mediante el patrón SPI (`java.util.ServiceLoader` sobre la interfaz `app.dtos.ServicioJuego`):
 
-* **José Ernesto Ayala Rodríguez (`JEAR1904`)** asume íntegramente la **Capa Frontend (Pantallas de Consola)**, integrada en **6 Pull Requests**.  
+* **José Ernesto Ayala Rodríguez (`JEAR1904`)** asume íntegramente la **Capa Frontend (Pantallas de Consola)**, integrada en **6 Pull Requests** más la suite de pruebas de integración E2E (`IntegracionFrontBackTest`).  
 * **César Eduardo Meza Escobar (`Ceduardome1`)** asume íntegramente la **Capa Backend — Lógica de Negocio y Persistencia**, desarrollada en un **orden estricto de 8 pasos** según sus dependencias internas.
 
 ### Capa Frontend — Pantallas de Consola (Responsable: José Ernesto Ayala Rodríguez — 6 Pull Requests hacia `main`)
 
 * *(Implementado por Ernesto; integración progresiva en 6 PRs independientes vinculando sus sub-issues con `Closes #ID`)*:  
-  - [ ] **PR-F1 (`US-01` — Menú principal):** `#12` Diseño de flujo y opciones *(1 h)*, `#13` Implementación del menú en consola *(3 h)*, `#14` Pruebas unitarias del menú `CP-01` a `CP-03` *(2 h)*.  
-  - [ ] **PR-F2 (`US-04` y `US-06` — Mensajes de desenlace y Dificultad):** `#22` Mensajes de victoria/derrota y retorno al menú *(1 h)*, `#25` Submenú de selección de dificultad con validación *(1 h)*.  
-  - [ ] **PR-F3 (`US-05` — Dibujo ASCII progresivo):** `#27` Diseño de etapas del cadalso *(1 h)*, `#28` Renderizado ASCII según intentos restantes *(2 h)*, `#29` Pruebas del renderizador `CP-14` y `CP-15` *(1 h)*.  
-  - [ ] **PR-F4 (`US-08` y `US-11` — Pantalla de Configuración):** `#34` Opción de activar/desactivar normalización de acentos *(1 h)*, `#43` Opción de configuración de semilla en consola *(1 h)*.  
-  - [ ] **PR-F5 (`US-09` — Vista de Puntuaciones Top 10):** `#37` Visualización tabular formateada del ranking Top 10 en consola *(2 h)*.  
-  - [ ] **PR-F6 (`US-10` — Pantalla de Ayuda):** `#39` Redacción de reglas, comandos y ejemplo de partida *(1 h)*, `#40` Implementación de vista de Ayuda *(1 h)*, `#41` Pruebas de pantalla de Ayuda `CP-24` y `CP-25` *(1 h)*.
+  - [x] **PR-F1 (`US-01` — Menú principal):** `#12` Diseño de flujo y opciones *(1 h)*, `#13` Implementación del menú en consola *(3 h)*, `#14` Pruebas unitarias del menú `CP-01` a `CP-03` *(2 h)*.  
+  - [x] **PR-F2 (`US-04` y `US-06` — Mensajes de desenlace y Dificultad):** `#22` Mensajes de victoria/derrota y retorno al menú *(1 h)*, `#25` Submenú de selección de dificultad con validación *(1 h)*.  
+  - [x] **PR-F3 (`US-05` — Dibujo ASCII progresivo):** `#27` Diseño de etapas del cadalso *(1 h)*, `#28` Renderizado ASCII según intentos restantes *(2 h)*, `#29` Pruebas del renderizador `CP-14` y `CP-15` *(1 h)*.  
+  - [x] **PR-F4 (`US-08` y `US-11` — Pantalla de Configuración):** `#34` Opción de activar/desactivar normalización de acentos *(1 h)*, `#43` Opción de configuración de semilla en consola *(1 h)*.  
+  - [x] **PR-F5 (`US-09` — Vista de Puntuaciones Top 10):** `#37` Visualización tabular formateada del ranking Top 10 en consola *(2 h)*.  
+  - [x] **PR-F6 (`US-10` — Pantalla de Ayuda):** `#39` Redacción de reglas, comandos y ejemplo de partida *(1 h)*, `#40` Implementación de vista de Ayuda *(1 h)*, `#41` Pruebas de pantalla de Ayuda `CP-24` y `CP-25` *(1 h)*.
+  - [x] **Integración E2E (`INT-01` a `INT-07`):** Suite `IntegracionFrontBackTest` y `ProcesoJuego` ejecutada sobre el ensamblaje real Frontend ↔ Backend.
 
 ### Capa Backend — Lógica de Negocio y Persistencia (Responsable: César Eduardo Meza Escobar — Orden Secuencial de Dependencia)
 
@@ -37,7 +38,7 @@ La ejecución técnica del proyecto se divide por capas arquitectónicas desacop
     - [x] `#24` Implementar `Dificultad` (`FACIL` \= 10, `MEDIA` \= 7 \[por defecto\], `DIFICIL` \= 5 intentos) *(2 h)*.  
     - [x] `#26` Implementar pruebas unitarias de dificultad (`CP-12` y `CP-13`) *(1 h)*.  
   - [x] **Paso 2 — `US-02` (Inicio de partida y enmascaramiento):**  
-    - [x] `#15` Diseñar entidades `PalabraOculta`, `EstadoPartida` y clase base `servicios.JuegoAhorcado` implementando `dtos.ServicioJuego` *(1 h)*.  
+    - [x] `#15` Diseñar entidades `PalabraOculta`, `EstadoPartida` y clase base `servicios.JuegoAhorcado` implementando `app.dtos.ServicioJuego` *(1 h)*.  
     - [x] `#16` Implementar inicio de partida con palabra en guiones (`_`), `0` aciertos y `VistaPartida.palabraSecreta` vacía mientras `EstadoJuego == EN_CURSO` *(3 h)*.  
     - [x] `#17` Implementar pruebas unitarias de inicio de partida (`CP-04` y `CP-05`) *(2 h)*.  
   - [x] **Paso 3 — `US-03` (Validación de letras y progreso):**  
@@ -67,8 +68,8 @@ La ejecución técnica del proyecto se divide por capas arquitectónicas desacop
 
 ### 1.1 Contrato de Conexión entre Frontend y Backend
 
-1. **Interfaz única de comunicación:** Todos los DTOs y contratos residen en el paquete `backend/src/main/java/dtos`. El módulo `frontend` (a cargo de **Ernesto**) interactúa exclusivamente con la interfaz `dtos.ServicioJuego`.  
-2. **Descubrimiento automático (`ServiceLoader`):** La implementación concreta `servicios.JuegoAhorcado` (a cargo de **César**) posee un constructor público sin parámetros y se registra mediante una única línea (`servicios.JuegoAhorcado`) en el archivo `backend/src/main/resources/META-INF/services/dtos.ServicioJuego`.  
+1. **Interfaz única de comunicación:** Todos los DTOs y contratos residen en el paquete `backend/src/main/java/app/dtos` (`app.dtos.*`). El módulo `frontend` (a cargo de **Ernesto**) interactúa exclusivamente con la interfaz `app.dtos.ServicioJuego`.  
+2. **Descubrimiento automático (`ServiceLoader`):** La implementación concreta `servicios.JuegoAhorcado` (a cargo de **César**) posee un constructor público sin parámetros y se registra mediante una única línea (`servicios.JuegoAhorcado`) en el archivo `backend/src/main/resources/META-INF/services/app.dtos.ServicioJuego`.  
 3. **Separación estricta de responsabilidades:**  
    * El **Backend (César)** no retorna cadenas de texto ni mensajes de interfaz; devuelve exclusivamente tipos enumerados (`ResultadoIntento`, `EstadoJuego`) y objetos de transferencia (`VistaPartida`, `Puntuacion`).  
    * El **Frontend (Ernesto)** traduce los valores enumerados a mensajes legibles en consola.  
@@ -292,7 +293,7 @@ Para evitar que funcionalidades terminadas queden aisladas en ramas `feature/*` 
      *(Debe estar vacío para todas las historias implementadas.)*
    * Ejecutar la verificación completa del proyecto sobre `main` local:
      ```bash
-     mvn -B verify
+     mvn -B clean verify
      ```
 5. **Publicación controlada al Fork y Pull Request (solo tras revisión y autorización del desarrollador):**
    * El agente mantiene el candado de seguridad local y **no ejecuta `git push` ni `gh pr create` sin autorización expresa**.
@@ -308,7 +309,7 @@ Cada Pull Request hacia `main` debe cumplir estrictamente las siguientes reglas 
 
 1. **Aislamiento por rama e integración en `main` local:** Una rama `feature/us-XX-nombre` por cada historia de usuario, fusionada con `--no-ff` en `main` local al concluir.  
 2. **Disciplina TDD:** Realizar primero el commit `test:` con la prueba unitaria fallando, seguido del commit `feat:` con la implementación que hace pasar la prueba.  
-3. **Verificación local previa al push:** Ejecutar `mvn -B verify` desde la raíz del proyecto asegurando `BUILD SUCCESS` con JDK 17.  
+3. **Verificación local previa al push:** Ejecutar `mvn -B clean verify` desde la raíz del proyecto asegurando `BUILD SUCCESS` con JDK 17.  
 4. **Cobertura mínima por módulo:** **JaCoCo** exige al menos **70 % de cobertura** tanto en `backend` como en `frontend`.  
 5. **Reglas de estilo Checkstyle:** Sangría de **4 espacios**, uso obligatorio de llaves `{}` en bloques, longitud máxima de **120 caracteres** por línea y prohibición de importaciones con comodín (`import ...*;`).  
 6. **Cierre y trazabilidad en GitHub:** Incluir `Closes #numero` por cada tarea cubierta en la descripción del PR, solicitar revisión del compañero y actualizar a **`0` horas restantes** las tareas en el tablero antes de realizar el *merge*.

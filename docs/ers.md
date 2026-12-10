@@ -1,7 +1,7 @@
 # ESPECIFICACIÓN DE REQUERIMIENTOS DE SOFTWARE (ERS)
 **Proyecto:** Juego de Consola «Ahorcado» en Java (`Scrum + XP`)  
 **Institución:** Instituto Tecnológico de Culiacán — Ingeniería en Sistemas Computacionales  
-**Versión:** 2.0 (Especificación Definitiva para Implementación)
+**Versión:** 2.1 (Especificación Definitiva Sincronizada con Implementación Final)
 
 ---
 
@@ -11,7 +11,7 @@
 Desarrollar un juego de consola «Ahorcado» en **Java 17+** aplicando prácticas de **Scrum** y **eXtreme Programming (XP)** (TDD, refactorización continua, integración continua y revisión por pares). El jugador intenta descubrir una palabra secreta introduciendo letras antes de agotar los intentos permitidos según la dificultad seleccionada.
 
 ### 1.2 Frontera Arquitectónica del Equipo (Separación de Capas)
-El sistema está dividido en dos módulos Maven desacoplados que se comunican únicamente mediante contratos Java (`dtos.*`) descubiertos en tiempo de ejecución:
+El sistema está dividido en dos módulos Maven desacoplados que se comunican únicamente mediante contratos Java (`app.dtos.*`) descubiertos en tiempo de ejecución:
 
 1. **Capa de Presentación (`frontend` — Fuera del alcance de implementación de Backend):**
    * Responsable de los menús de consola, entrada/salida estándar, renderizado del arte ASCII progresivo, formateo de tablas y traducción de enumerados a mensajes legibles para el usuario.
@@ -32,26 +32,33 @@ El sistema está dividido en dos módulos Maven desacoplados que se comunican ú
 
 ## 2. Arquitectura Limpia y Modular (Capa de Negocio e Infraestructura)
 
-### 2.1 Contrato SPI (`dtos.*`)
-* **Paquete de contratos:** `backend/src/main/java/dtos/`.
-* **Punto de entrada SPI:** La clase `servicios.JuegoAhorcado` implementa `dtos.ServicioJuego`, expone un constructor público sin parámetros y se registra mediante una única línea (`servicios.JuegoAhorcado`) en `backend/src/main/resources/META-INF/services/dtos.ServicioJuego`.
+### 2.1 Contrato SPI (`app.dtos.*`)
+* **Paquete de contratos:** `backend/src/main/java/app/dtos/`.
+* **Punto de entrada SPI:** La clase `servicios.JuegoAhorcado` implementa `app.dtos.ServicioJuego`, expone un constructor público sin parámetros y se registra mediante una única línea (`servicios.JuegoAhorcado`) en `backend/src/main/resources/META-INF/services/app.dtos.ServicioJuego`.
 * **Reglas de aislamiento de dominio:**
   * El módulo `backend` **nunca** devuelve mensajes o cadenas destinadas a consola; devuelve exclusivamente enums (`ResultadoIntento`, `EstadoJuego`) y objetos de transferencia (`VistaPartida`, `Puntuacion`).
   * Mientras `EstadoJuego == EN_CURSO`, `VistaPartida.palabraSecreta` debe permanecer vacía (`""`); solo se revela cuando `EstadoJuego` pasa a `GANADA` o `PERDIDA`.
 
 ### 2.2 Patrón de Diseño: Orquestador por Caso de Uso
-La fachada SPI `servicios.JuegoAhorcado` actúa como punto de entrada único del módulo `backend`, delegando cada caso de uso (Historia de Usuario) a un **orquestador de servicio dedicado** dentro del paquete `servicios.casosuso`, desacoplado mediante puertos (`servicios.puertos`) y apoyado en entidades de dominio puras (`dominio`) e infraestructura de archivos y aleatoriedad (`infraestructura`):
+La fachada SPI `servicios.JuegoAhorcado` actúa como punto de entrada único del módulo `backend`, delegando cada caso de uso (Historia de Usuario) a un **orquestador de servicio dedicado** dentro del paquete `app.casosuso`, desacoplado mediante puertos (`servicios.puertos`) y apoyado en entidades de dominio puras (`dominio`) e infraestructura de archivos y aleatoriedad (`infraestructura`):
 
 ```text
 backend/src/main/
 ├── java/
-│   ├── dtos/                                   # Contratos compartidos con Frontend (SPI)
-│   │   ├── Dificultad.java
-│   │   ├── EstadoJuego.java
-│   │   ├── Puntuacion.java
-│   │   ├── ResultadoIntento.java
-│   │   ├── ServicioJuego.java
-│   │   └── VistaPartida.java
+│   ├── app/                                    # Contratos SPI y Orquestadores de Casos de Uso
+│   │   ├── dtos/                               # Contratos compartidos con Frontend (SPI)
+│   │   │   ├── Dificultad.java
+│   │   │   ├── EstadoJuego.java
+│   │   │   ├── Puntuacion.java
+│   │   │   ├── ResultadoIntento.java
+│   │   │   ├── ServicioJuego.java
+│   │   │   └── VistaPartida.java
+│   │   └── casosuso/                           # Orquestadores por Caso de Uso
+│   │       ├── ConfigurarDificultadUC.java     # Orquestador US-06
+│   │       ├── ConfigurarJuegoUC.java          # Orquestador US-08 y US-11
+│   │       ├── GestionarPuntuacionesUC.java    # Orquestador US-09
+│   │       ├── IniciarPartidaUC.java           # Orquestador US-02, US-07 y US-11
+│   │       └── ProcesarIntentoLetraUC.java     # Orquestador US-03, US-04 y US-08
 │   ├── dominio/                                # Entidades y reglas puras del juego (sin java.io)
 │   │   ├── CalculadoraPuntaje.java
 │   │   ├── ConfiguracionJuego.java
@@ -59,17 +66,11 @@ backend/src/main/
 │   │   ├── EstadoPartida.java
 │   │   ├── NormalizadorAcentos.java
 │   │   └── PalabraOculta.java
-│   ├── servicios/                              # Fachada SPI, Puertos DIP y Orquestadores por Caso de Uso
-│   │   ├── JuegoAhorcado.java                  # Implementación SPI de dtos.ServicioJuego
-│   │   ├── puertos/
-│   │   │   ├── GeneradorAleatorio.java         # Puerto DIP para aleatoriedad con semilla (US-11)
-│   │   │   └── Repositorio.java                # Interfaz única CRUD con DIP (ADR-04)
-│   │   └── casosuso/
-│   │       ├── ConfigurarDificultadUC.java     # Orquestador US-06
-│   │       ├── ConfigurarJuegoUC.java          # Orquestador US-08 y US-11
-│   │       ├── GestionarPuntuacionesUC.java    # Orquestador US-09
-│   │       ├── IniciarPartidaUC.java           # Orquestador US-02, US-07 y US-11
-│   │       └── ProcesarIntentoLetraUC.java     # Orquestador US-03, US-04 y US-08
+│   ├── servicios/                              # Fachada SPI y Puertos DIP
+│   │   ├── JuegoAhorcado.java                  # Implementación SPI de app.dtos.ServicioJuego
+│   │   └── puertos/
+│   │       ├── GeneradorAleatorio.java         # Puerto DIP para aleatoriedad con semilla (US-11)
+│   │       └── Repositorio.java                # Interfaz única CRUD con DIP (ADR-04)
 │   └── infraestructura/                        # Adaptadores de persistencia en archivos y semilla Random
 │       ├── DirectorioDatosResolver.java        # Resolución de AHORCADO_DATA_DIR / data/
 │       ├── GeneradorAleatorioSemilla.java      # Adaptador Random configurable por semilla
@@ -77,7 +78,7 @@ backend/src/main/
 │       └── RepositorioPuntuacionesCsv.java     # Lectura/escritura de puntuaciones.csv
 └── resources/
     ├── META-INF/services/
-    │   └── dtos.ServicioJuego                  # Contiene: servicios.JuegoAhorcado
+    │   └── app.dtos.ServicioJuego              # Contiene: servicios.JuegoAhorcado
     └── palabras.txt                            # Diccionario embebido de respaldo
 ```
 
@@ -222,7 +223,7 @@ backend/src/main/
 
 1. **Disciplina TDD (Rojo $\rightarrow$ Verde $\rightarrow$ Refactor):** Cada historia debe registrar primero el commit `test(us-XX): ...` con las pruebas JUnit 5 fallando y posteriormente el commit `feat(us-XX): ...` con la implementación que las hace pasar.
 2. **Compilación y Verificación Maven:** `mvn -B verify` ejecutado desde la raíz del proyecto debe finalizar con `BUILD SUCCESS` bajo **JDK 17**.
-3. **Cobertura de Código:** **JaCoCo** exige un mínimo del **70 % de cobertura** en el módulo `backend`.
+3. **Cobertura de Código:** **JaCoCo** exige un mínimo del **70 % de cobertura** tanto en `backend` como en `frontend`.
 4. **Análisis Estático:**
    * **Checkstyle:** Sangría de `4` espacios, llaves `{}` obligatorias en todos los bloques, longitud máxima de `120` caracteres por línea y prohibición de importaciones con comodín (`import ...*;`).
    * **SpotBugs:** Cero hallazgos críticos o de alta severidad.

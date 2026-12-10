@@ -1,7 +1,7 @@
 package infraestructura;
 
 import dominio.EntradaDiccionario;
-import dtos.Dificultad;
+import app.dtos.Dificultad;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;

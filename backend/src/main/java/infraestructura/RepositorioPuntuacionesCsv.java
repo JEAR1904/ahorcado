@@ -1,7 +1,7 @@
 package infraestructura;
 
-import dtos.Dificultad;
-import dtos.Puntuacion;
+import app.dtos.Dificultad;
+import app.dtos.Puntuacion;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.IOException;

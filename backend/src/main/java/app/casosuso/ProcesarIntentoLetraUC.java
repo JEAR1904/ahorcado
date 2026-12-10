@@ -1,9 +1,9 @@
-package servicios.casosuso;
+package app.casosuso;
 
 import dominio.ConfiguracionJuego;
 import dominio.EstadoPartida;
-import dtos.EstadoJuego;
-import dtos.ResultadoIntento;
+import app.dtos.EstadoJuego;
+import app.dtos.ResultadoIntento;
 import java.util.Locale;
 
 /**

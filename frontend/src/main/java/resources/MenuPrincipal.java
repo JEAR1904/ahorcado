@@ -1,10 +1,16 @@
-package ahorcado.frontend;
+package resources;
 
-import dtos.ServicioJuego;
+import app.dtos.ServicioJuego;
 import java.io.InputStream;
 import java.io.PrintStream;
 import java.util.Objects;
 import java.util.Optional;
+import services.Consola;
+import views.PantallaAyuda;
+import views.PantallaConfiguracion;
+import views.PantallaDificultad;
+import views.PantallaPartida;
+import views.PantallaPuntuaciones;
 
 /**
  * Menu principal de la consola (US-01).

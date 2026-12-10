@@ -10,10 +10,10 @@ import dominio.ConfiguracionJuego;
 import dominio.EntradaDiccionario;
 import dominio.EstadoPartida;
 import dominio.PalabraOculta;
-import dtos.Dificultad;
-import dtos.EstadoJuego;
-import dtos.ServicioJuego;
-import dtos.VistaPartida;
+import app.dtos.Dificultad;
+import app.dtos.EstadoJuego;
+import app.dtos.ServicioJuego;
+import app.dtos.VistaPartida;
 import infraestructura.RepositorioDiccionarioMemoria;
 import java.io.IOException;
 import java.util.List;
@@ -21,7 +21,7 @@ import java.util.Optional;
 import java.util.ServiceLoader;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import servicios.casosuso.IniciarPartidaUC;
+import app.casosuso.IniciarPartidaUC;
 import servicios.puertos.Repositorio;
 
 /**

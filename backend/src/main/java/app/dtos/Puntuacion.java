@@ -1,4 +1,4 @@
-package dtos;
+package app.dtos;
 
 /**
  * Registro inmutable de una partida ganada para la tabla Top 10 y persistencia CSV (US-09).
